@@ -15,7 +15,7 @@ jobs:
       - name: Unpack project ZIP
         run: |
           ls -la
-          unzip -o DSB-CAST-github-apk-v2.zip -d unpacked
+          unzip -o DSB-CAST-github-apk-v3.zip -d unpacked
           ls -la unpacked
 
       - name: Set up JDK 17
