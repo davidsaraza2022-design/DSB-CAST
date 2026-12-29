@@ -14,7 +14,8 @@ jobs:
 
       - name: Unpack project ZIP
         run: |
-          unzip -o WebOSCastApp-github-apk.zip -d unpacked
+          ls -la
+          unzip -o DSB-CAST-github-apk-v2.zip -d unpacked
           ls -la unpacked
 
       - name: Set up JDK 17
@@ -29,11 +30,11 @@ jobs:
           gradle-version: '8.4'
 
       - name: Build Debug APK
-        working-directory: unpacked/WebOSCastApp
+        working-directory: unpacked/DSB-CAST
         run: gradle assembleDebug --stacktrace
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: WebOSCast-debug-apk
-          path: unpacked/WebOSCastApp/app/build/outputs/apk/debug/app-debug.apk
+          name: DSB-CAST-debug-apk
+          path: unpacked/DSB-CAST/app/build/outputs/apk/debug/app-debug.apk
